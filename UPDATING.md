@@ -12,13 +12,6 @@ gh release view -R alexta69/metube --json tagName -q '.tagName'
 
 (or browse the [Docker Hub tags](https://hub.docker.com/r/alexta69/metube/tags)).
 
-The current pin lives in `startos/manifest/index.ts`, as the `IMAGE` build arg of the
-root `Dockerfile`, which layers a CA-store refresh on top of the image:
-
-```typescript
-dockerBuild: { buildArgs: { IMAGE: 'alexta69/metube:2026.11.24' } },
-```
-
 ## Applying the bump
 
 1. Edit `startos/manifest/index.ts` — update the `IMAGE` build arg to the new tag, e.g.
@@ -26,4 +19,3 @@ dockerBuild: { buildArgs: { IMAGE: 'alexta69/metube:2026.11.24' } },
 2. Edit `startos/versions/current.ts` — update the version string.
    **Note the format difference:** the Docker tag is zero-padded (`2026.05.12`) but the
    StartOS (ExVer) version drops leading zeros (`2026.5.12:0`).
-3. Update `UPDATING.md` and `README.md` where the version number is referenced.
